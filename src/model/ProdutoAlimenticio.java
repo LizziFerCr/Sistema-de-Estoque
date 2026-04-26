@@ -28,7 +28,7 @@ public class ProdutoAlimenticio extends Produto {
 	public boolean estaVencido() {
 		// Pegar a data atual
 		LocalDate hoje = LocalDate.now();
-		// Formatar a data no padrão brasileiro
+		// Formatar a data
 		DateTimeFormatter dataFormatada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		// Converter a String em LocalDate
 		LocalDate dataConvertida = LocalDate.parse(this.dataValidade, dataFormatada);

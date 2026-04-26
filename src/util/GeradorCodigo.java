@@ -6,7 +6,7 @@ public class GeradorCodigo {
 	public static String gerarCodigo(String prefixo) {
 		String cod;
 		cod = prefixo + "-" + String.format("%03d", sequencial);
-		sequencial++; // Aumenta para o próximo produto
+		sequencial++; 
 		return cod;
 	}
 

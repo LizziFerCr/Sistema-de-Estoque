@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 import service.Estoque;
+import util.FormatarRelatorio;
 import util.GeradorCodigo;
 import model.Produto;
 import model.ProdutoAlimenticio;
@@ -67,7 +68,6 @@ public class MenuConsole {
 
         Produto p = null;
 
-        // Aqui usamos o GeradorCodigo para criar os IDs automáticos [cite: 314, 338]
         if (tipo == 1) {
             String cod = GeradorCodigo.gerarCodigo("ALI");
             System.out.print("Data de Validade (dd/mm/aaaa): ");
@@ -98,7 +98,7 @@ public class MenuConsole {
     private void listarProdutos() {
         System.out.println("\nITENS EM ESTOQUE:");
         for (Produto p : estoque.listarProdutos()) {
-            System.out.println(p.exibirDetalhes());
+           System.out.println(p.exibirDetalhes());
         }
     }
 
@@ -113,7 +113,7 @@ public class MenuConsole {
             System.out.println("Produto não encontrado.");
         }
     }
-
+    
     private void registrarEntrada() {
         System.out.print("\nCódigo do item: ");
         String cod = scanner.nextLine();
@@ -121,9 +121,9 @@ public class MenuConsole {
         int qtd = scanner.nextInt();
         
         if (estoque.registrarEntrada(cod, qtd)) {
-            System.out.println("Estoque atualizado!");
+        		System.out.println("Estoque atualizado!");
         } else {
-            System.out.println("Falha na operação (verifique o código).");
+        		System.out.println("Falha na operação (verifique o código).");
         }
     }
 
@@ -141,6 +141,8 @@ public class MenuConsole {
     }
 
     private void exibirRelatorio() {
-        System.out.println(estoque.gerarRelatorioGeral());
+        String textoRelatorio = FormatarRelatorio.formatarRelatorioEstoque(estoque.listarProdutos());
+        System.out.println(textoRelatorio);
     }
+
 }

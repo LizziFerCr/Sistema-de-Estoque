@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class Estoque {
 	private HashMap<String,Produto> produtosMap = new HashMap<>();//LOCALIZAR PRODUTO PELO CÓDIGO
-	private List<Produto> produtosList;//PERCORRER PARA LISTAGENS E ORDENAÇÕES 
+	private List<Produto> produtosList = new ArrayList<>();
 	
 	//proibido cadastro com cod repetido
 	//atualizar HasMap e List ao mesmo tempo

@@ -1,6 +1,5 @@
 package model;
 
-// Ajuste no nome da classe para bater com o documento
 public class ProdutoVestiario extends Produto {
 	private String tamanho, material;
 
